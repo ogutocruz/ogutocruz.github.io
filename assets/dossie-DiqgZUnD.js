@@ -1,0 +1,1 @@
+import{t as e}from"./DossieVivoPage-D-IYzD3G.js";var t=e;export{t as component};

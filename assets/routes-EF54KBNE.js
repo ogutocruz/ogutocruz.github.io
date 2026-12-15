@@ -1,1 +1,0 @@
-import{t as e}from"./AtlasPortfolioPage-zJ9ee81B.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import{i as e}from"./index-NOoKnHXF.js";import{t}from"./AtlasPortfolioPage-zJ9ee81B.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`en`});export{r as component};
