@@ -1,0 +1,1 @@
+function e(e){let t=e;return()=>(t=Math.imul(1664525,t)+1013904223>>>0,t/4294967296)}export{e as t};
