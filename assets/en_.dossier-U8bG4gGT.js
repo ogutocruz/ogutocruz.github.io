@@ -1,1 +1,0 @@
-import{i as e}from"./index-CRVnG6oJ.js";import{t}from"./DossieVivoPage-6gsWq9pZ.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`en`});export{r as component};
