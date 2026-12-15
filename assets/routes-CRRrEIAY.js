@@ -1,1 +1,0 @@
-import{t as e}from"./AtlasPortfolioPage-BGub_fc-.js";var t=e;export{t as component};
