@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Luiz Cruz">
+  <rect width="64" height="64" rx="14" fill="#14213D"/>
+  <path fill="#F4EDE0" d="M8 12h16v3q-4 0-4 4v29h13q6 0 8-4h3l-2 9H8v-3q4 0 4-4V19q0-4-4-4Z"/>
+  <path fill="#F4EDE0" d="M54 12v10h-3c-1-5-4-8-9-8-6 0-9 5-9 12s3 11 10 11c4 0 8-2 10-6l3 2c-3 6-8 8-15 8-10 0-17-6-17-15s8-16 18-16c5 0 8 2 12 2Z"/>
+  <circle cx="52" cy="49" r="5" fill="#E35336"/>
+</svg>
