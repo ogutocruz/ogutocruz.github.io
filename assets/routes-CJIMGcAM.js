@@ -1,1 +1,0 @@
-import{r as e}from"./index-BPCVh6Xd.js";import{t}from"./EditorialPortfolioPage-Cj_H2top.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`pt`});export{r as component};
