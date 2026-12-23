@@ -1,1 +1,0 @@
-import{r as e}from"./index-B3cKjQdA.js";import{t}from"./DossieVivoPage-BBxYcjlx.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`en`});export{r as component};
