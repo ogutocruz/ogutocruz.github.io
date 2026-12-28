@@ -1,1 +1,0 @@
-import{r as e}from"./index-C-csuSIA.js";import{t}from"./EditorialPortfolioPage-DEtaR_qb.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`en`});export{r as component};
