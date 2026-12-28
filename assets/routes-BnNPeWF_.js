@@ -1,1 +1,0 @@
-import{r as e}from"./index-DgcaGXQ_.js";import{t}from"./EditorialPortfolioPage-DfSP2Q3j.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`pt`});export{r as component};

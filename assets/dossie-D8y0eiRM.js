@@ -1,0 +1,1 @@
+import{r as e}from"./index-C-csuSIA.js";import{t}from"./DossieVivoPage-Cf04rCoq.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`pt`});export{r as component};
