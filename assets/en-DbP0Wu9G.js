@@ -1,0 +1,1 @@
+import{r as e}from"./index-CHGXki7L.js";import{t}from"./EditorialPortfolioPage-igW-ScXP.js";var n=e(),r=()=>(0,n.jsx)(t,{initialLang:`en`});export{r as component};
