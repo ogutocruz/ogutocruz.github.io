@@ -1,0 +1,17 @@
+import{S as e,a as t,c as n,f as r,g as i,h as a,i as o,l as s,o as c,p as l,r as u,s as d,t as f,v as p,w as m,y as h}from"./bakedMaterials-CchiHJ23.js";import{_ as g,a as _,i as v,n as y,o as b,r as x,s as S,t as C}from"./bancadaScene-B0Rc4nti.js";var w={value:0},T=`
+vec3 onPaper = (modelMatrix * vec4(transformed, 1.0)).xyz - uCenter;
+float free = uFlatness * smoothstep(uCurl.z - 0.18, uCurl.z, dot(onPaper, uUp));
+float across = onPaper.x * onPaper.x;
+onPaper -= free * (uNormal * dot(onPaper, uNormal) + uUp * across * (uCurl.x + uCurl.y * across));
+vec4 mvPosition = viewMatrix * vec4(onPaper + uCenter, 1.0);
+gl_Position = projectionMatrix * mvPosition;`;function E(e){e.onBeforeCompile=e=>{Object.assign(e.uniforms,{uFlatness:w,uCenter:{value:new m(...b.center)},uNormal:{value:new m(...b.normal)},uUp:{value:new m(...b.up)},uCurl:{value:new m(x.bow,x.ease,x.freeAbove)}}),e.vertexShader=`uniform float uFlatness;
+uniform vec3 uCenter, uNormal, uUp, uCurl;
+${e.vertexShader.replace(`#include <project_vertex>`,T)}`}}function D(e,t,n){let r=f(e,n);return e.dispose(),r.name===`LM_paper`?E(r):r.name!==`LM_desk`&&u(r,t),r}var O=`uniform mat4 uEye;
+varying vec3 vSeen;
+void main() {
+  vec4 seen = uEye * modelMatrix * vec4(position, 1.0);
+  vSeen = vec3(0.5 * (seen.xy + seen.w), seen.w);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`,k=`uniform sampler2D uPicture;
+varying vec3 vSeen;
+void main() { gl_FragColor = vec4(texture2D(uPicture, vSeen.xy / vSeen.z).rgb, 1.0); }`;function A(e){let t=new r().lookAt(new m(...y.position),new m(...y.target),new m(...y.up)).setPosition(...y.position).invert(),{left:n,right:a,bottom:o,top:s,back:c}=v,u=new h({uniforms:{uPicture:{value:e},uEye:{value:new r().makePerspective(n,a,s,o,1,60).multiply(t)}},vertexShader:O,fragmentShader:k}),d=new l(new i(240,120),u);return d.position.set(0,10,c),d}var j=1/50,M=new m(-2.4,5,1.9),N=1.2,P=()=>new Promise(requestAnimationFrame);function F(r){let i=new s({canvas:r,powerPreference:`high-performance`}),[u,f]=y.size,h=new a(S(y),u/f,.3,60),v=new p,b=t(i,{vignette:0,grain:.008}),x=o(),T=[],E={width:1,height:1},O=new m,k=new m,F,I=2,L=0;function R(){i.setPixelRatio(Math.min(I,c(E.width,E.height)))}function z(e){L=e>j?L+1:0,!(L<10||i.getPixelRatio()<=1)&&(L=0,I=Math.max(1,i.getPixelRatio()*.75),R())}function B({x:e,y:t,glow:n}){k.set(e,t,.5).unproject(h).sub(h.position);let r=(N-h.position.y)/k.y;x.uLamp.value.copy(h.position).addScaledVector(k,r).add(M),x.uGlow.value=n}return{async load(t){let[r,a]=await Promise.all([new n().setMeshoptDecoder(d).loadAsync(C),new e().loadAsync(_)]),o=Math.min(8,i.capabilities.getMaxAnisotropy());r.scene.traverse(e=>{e instanceof l&&(e.material=D(e.material,x,o),T.push(e.material))}),F=A(a),v.add(r.scene,F);for(let{map:e}of[...T,{map:a}]){if(await P(),t.aborted)return;e&&i.initTexture(e)}await b.prepare(v,h)},resize({width:e,height:t}){Object.assign(E,{width:e,height:t}),R(),i.setSize(e,t,!1)},render({pose:e,framing:t,flatness:n,pointer:r},i){z(i);let a=g(t,y,E);h.setViewOffset(a.fullWidth,a.fullHeight,a.x,a.y,a.width,a.height),h.position.set(...e.position),h.up.set(...e.up),h.lookAt(O.set(...e.target)),h.updateMatrixWorld(),B(r),w.value=n,b.render(v,h,O)},dispose(){v.traverse(e=>e instanceof l?e.geometry.dispose():void 0);for(let e of T)e.map?.dispose(),e.dispose();F?.material.uniforms.uPicture.value.dispose(),F?.material.dispose(),b.dispose(),i.dispose()}}}export{F as createDesk};
